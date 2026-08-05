@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import { updateRequestStatus } from "../../redux/serviceSlice";
+import StatusBadge from "../../pages/StatusBadge";
 
 export default function VendorRequests() {
   const dispatch = useDispatch();
@@ -39,7 +40,10 @@ export default function VendorRequests() {
                 <td className="p-2">{req.details.notes}</td>
                 <td className="p-2">{req.details.date}</td>
                 <td className="p-2">{req.details.time}</td>
-                <td className="p-2">{req.status}</td>
+                <td className="p-2">
+  <StatusBadge status={req.status} />
+</td>
+
                 <td className="p-2 flex space-x-2">
   {req.status === "waiting for acknowledge" && (
     <>

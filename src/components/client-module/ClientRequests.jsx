@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import { updateRequestStatus } from "../../redux/serviceSlice";
+import StatusBadge from "../../pages/StatusBadge";
 
 export default function ClientRequests() {
     const dispatch = useDispatch();
@@ -41,23 +42,12 @@ const clientRequests = services.flatMap(s =>
           <td className="p-2">{req.details.notes}</td>
           <td className="p-2">{req.details.date}</td>
           <td className="p-2">{req.details.time}</td>
+          
+          
           <td className="p-2">
-            <span
-              className={`px-2 py-1 rounded ${
-                req.status === "waiting for acknowledge"
-                  ? "bg-yellow-100 text-yellow-700"
-                  : req.status === "processing"
-                  ? "bg-blue-100 text-blue-700"
-                  : req.status === "completed"
-                  ? "bg-green-100 text-green-700"
-                  : req.status === "closed"
-                  ? "bg-gray-200 text-gray-700"
-                  : ""
-              }`}
-            >
-              {req.status}
-            </span>
-          </td>
+  <StatusBadge status={req.status} />
+</td>
+
           <td className="p-2">
             {req.status === "completed" && (
               <button
