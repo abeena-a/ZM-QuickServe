@@ -15,13 +15,13 @@ export default function VendorApp() {
         <div>
           <h2 className="text-2xl font-bold p-4">ZM QuickServe</h2>
           <nav className="flex flex-col space-y-2 px-4">
-            <Link to="/vendor/dashboard" className="hover:bg-green-600 p-2 rounded">
+            <Link to="/vendor/vendor-dashboard" className="hover:bg-green-600 p-2 rounded">
               Dashboard
             </Link>
             <Link to="/vendor/vendor-services" className="hover:bg-green-600 p-2 rounded">
               Services
             </Link>
-            <Link to="/vendor/client-requests" className="hover:bg-green-600 p-2 rounded">
+            <Link to="/vendor/vendor-requests" className="hover:bg-green-600 p-2 rounded">
               Client Requests
             </Link>
           </nav>

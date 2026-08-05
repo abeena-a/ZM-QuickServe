@@ -42,7 +42,9 @@ export default function Login() {
       navigate("/vendor/vendor-dashboard");
     }
   } else {
-    alert("Invalid credentials. Please try again.");
+    // alert("Invalid credentials. Please try again.");
+    setErrors({ login: "Invalid credentials. Please try again." });
+
   }
 };
 

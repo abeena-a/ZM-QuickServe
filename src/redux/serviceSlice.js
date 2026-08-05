@@ -26,14 +26,23 @@ const serviceSlice = createSlice({
     });
   }
 },
-    updateRequestStatus: (state, action) => {
-      const { serviceId, clientId, status } = action.payload;
-      const service = state.find(s => s.id === serviceId);
-      if (service && service.requests) {
-        const req = service.requests.find(r => r.clientId === clientId);
-        if (req) req.status = status;
+ updateRequestStatus: (state, action) => {
+  const { serviceId, clientId, status } = action.payload;
+  const service = state.find(s => s.id === serviceId);
+  if (service && service.requests) {
+    const req = service.requests.find(r => r.clientId === clientId);
+    if (req) {
+      // Vendor rejection case
+      if (status === "rejected") {
+        req.status = "Rejected";            // for client & vendor
+        req.adminStatus = "Rejected by vendor"; // for admin view
+      } else {
+        req.status = status;
       }
-    },
+    }
+  }
+}
+,
     removeService: (state, action) => {
       return state.filter(service => service.id !== action.payload.id);
     }

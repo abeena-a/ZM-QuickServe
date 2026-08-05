@@ -10,19 +10,20 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminApp from "./components/admin-module/AdminApp";
 import AdminDashboard from "./components/admin-module/AdminDashboard";
 import ManageUsers from "./components/admin-module/ManageUsers";
-import ServiceRequests from "./components/admin-module/ServiceRequests";
+import AdminRequests from "./components/admin-module/AdminRequests";
 import AdminServices from "./components/admin-module/AdminServices";
 
 import ClientApp from "./components/client-module/ClientApp";
 import ClientDashboard from "./components/client-module/ClientDashboard";
 import ClientServices from "./components/client-module/ClientServices";
-import ClientServiceRequests from "./components/client-module/ClientServicerequests";
+import ClientRequests from "./components/client-module/ClientRequests";
 
 
 
 import VendorApp from "./components/vendor-module/VendorApp";
 import VendorDashboard from "./components/vendor-module/VendorDashboard";
 import VendorServices from "./components/vendor-module/VendorServices";
+import VendorRequests from "./components/vendor-module/VendorRequests";
 
 function App() {
   const location = useLocation();
@@ -48,7 +49,7 @@ function App() {
             <Route path="admin-dashboard" element={<AdminDashboard />} />
             <Route path="manage-users" element={<ManageUsers />} />
             <Route path="admin-services" element={<AdminServices />} />
-            <Route path="service-requests" element={<ServiceRequests />} />
+            <Route path="service-requests" element={<AdminRequests />} />
           </Route>
         </Route>
 
@@ -57,7 +58,7 @@ function App() {
           <Route path="/client" element={<ClientApp />}>
             <Route path="client-dashboard" element={<ClientDashboard />} />
             <Route path="client-services" element={<ClientServices />} />
-            <Route path="client-service-requests" element={<ClientServiceRequests />} />
+            <Route path="client-service-requests" element={<ClientRequests />} />
 
           </Route>
         </Route>
@@ -67,7 +68,8 @@ function App() {
           <Route path="/vendor" element={<VendorApp />}>
             <Route path="vendor-dashboard" element={<VendorDashboard />} />
             <Route path="vendor-services" element={<VendorServices />} />
-            {/* <Route path="client-requests" element={<ClientRequests />} /> */}
+            <Route path="vendor-requests" element={<VendorRequests />} />
+
             
           </Route>
         </Route>

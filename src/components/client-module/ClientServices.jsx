@@ -5,8 +5,7 @@ import { useState } from "react";
 export default function ClientServices() {
     const dispatch = useDispatch();
     const services = useSelector((state) => state.services) || [];
-    const currentClient = useSelector((state) => state.auth.user);
-    // or wherever your logged-in client info is stored
+    const currentClient = useSelector((state) => state.auth.currentUser);
 
 
     const approvedServices = services.filter(service => service.status === "approved");
@@ -20,22 +19,34 @@ export default function ClientServices() {
     });
 
     const handleOpenModal = (service) => {
+        console.log("Opening modal for service:", service);
         setSelectedService(service);
         setShowRequestModal(true);
     };
 
+
     const handleSubmitRequest = () => {
-        if (selectedService) {
-            dispatch(requestService({
-                id: selectedService.id,
-                clientId: currentClient.id,   // ✅ dynamic
-                details: requestDetails
-            }));
-            setShowRequestModal(false);
-            setRequestDetails({ notes: "", date: "", time: "" });
-            alert("Service request submitted!");
+        if (!selectedService) {
+            alert("No service selected!");
+            return;
         }
+        if (!currentClient) {
+            alert("No client logged in!");
+            return;
+        }
+
+        dispatch(requestService({
+            id: selectedService.id,
+            clientId: currentClient.id,
+            details: requestDetails
+        }));
+
+        setShowRequestModal(false);
+        setRequestDetails({ notes: "", date: "", time: "" });
+        setSelectedService(null);
+        alert("Service request submitted!");
     };
+
 
     return (
         <div className="p-6">
@@ -60,13 +71,22 @@ export default function ClientServices() {
                                 <td className="p-2">{service.description}</td>
                                 <td className="p-2">{service.vendor}</td>
                                 <td className="p-2">
-                                    <button
-                                        className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm"
-                                        onClick={() => handleOpenModal(service)}
-                                    >
-                                        Request
-                                    </button>
-                                </td>
+  {service.requests?.some(r => r.clientId === currentClient.id) ? (
+    <button
+      className="bg-gray-400 text-white px-3 py-1 rounded text-sm cursor-not-allowed"
+      disabled
+    >
+      Waiting for acknowledgement
+    </button>
+  ) : (
+    <button
+      className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm"
+      onClick={() => handleOpenModal(service)}
+    >
+      Request
+    </button>
+  )}
+</td>
                             </tr>
                         ))
                     ) : (
@@ -80,12 +100,12 @@ export default function ClientServices() {
             </table>
 
             {/* Request Modal */}
-            {showRequestModal && (
+            {showRequestModal && selectedService && (
                 <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
                     <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
                         <div className="flex justify-between items-center mb-4">
                             <h3 className="text-xl font-bold">
-                                Request {selectedService?.name}
+                                Request {selectedService.name}
                             </h3>
                             <button
                                 className="text-gray-500 hover:text-gray-700"
