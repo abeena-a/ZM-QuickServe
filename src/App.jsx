@@ -1,100 +1,85 @@
-import { Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 
+import Hero from "./pages/Hero";
+import Navbar from "./pages/Navbar";
+import Register from "./pages/Regsiter";
+import Login from "./pages/Login"
+import ProtectedRoute from "./components/ProtectedRoute";
 
-import ProtectedRoute from "./components/pages/ProtectedRoute";
-import Home from "./components/pages/Home";
-import Register from "./components/pages/Register";
-import Login from "./components/pages/Login";
-import PrivateLayout from "./components/pages/PrivateLayout";
-import PublicLayout from "./components/pages/PublicLayout";
-
-
-import VendorDashboard from "./components/vendor-module/VendorDashboard";
-import VendorServices from "./components/vendor-module/VendorServices";
-import VendorRequestManagement from "./components/vendor-module/VendorRequestManagement";
-
-
+import AdminApp from "./components/admin-module/AdminApp";
 import AdminDashboard from "./components/admin-module/AdminDashboard";
-import ManageUsers from "./components/admin-module/ManageUsers"
-import AdminRequestManagement from "./components/admin-module/AdminRequestManagement";
+import ManageUsers from "./components/admin-module/ManageUsers";
+import ServiceRequests from "./components/admin-module/ServiceRequests";
 import AdminServices from "./components/admin-module/AdminServices";
 
-
+import ClientApp from "./components/client-module/ClientApp";
 import ClientDashboard from "./components/client-module/ClientDashboard";
-import ClientServiceRequests from "./components/client-module/ClientServiceRequests";
-import ServicesList from "./components/client-module/ServicesList";
+import ClientServices from "./components/client-module/ClientServices";
+import ClientServiceRequests from "./components/client-module/ClientServicerequests";
+
+
+
+import VendorApp from "./components/vendor-module/VendorApp";
+import VendorDashboard from "./components/vendor-module/VendorDashboard";
+import VendorServices from "./components/vendor-module/VendorServices";
 
 function App() {
-  const [users, setUsers] = useState(() => {
-    const saved = localStorage.getItem("users");
-    return saved ? JSON.parse(saved) : [
-      {
-        name: "Abi",
-        emailId: "abiahammed@gmail.com",
-        password: "12345",
-        role: "admin",
-        status: "Active",
-      },
-    ];
-  });
+  const location = useLocation();
 
-  const [currentUser, setCurrentUser] = useState(
-    () => JSON.parse(localStorage.getItem("currentUser")) || null
-  );
-
-  useEffect(() => {
-    localStorage.setItem("users", JSON.stringify(users));
-  }, [users]);
-
-  useEffect(() => {
-    if (currentUser) {
-      localStorage.setItem("currentUser", JSON.stringify(currentUser));
-    } else {
-      localStorage.removeItem("currentUser");
-    }
-  }, [currentUser]);
+  // Hide Navbar on admin, client, vendor dashboards
+  const hideNavbar =
+    location.pathname.startsWith("/admin") ||
+    location.pathname.startsWith("/client") ||
+    location.pathname.startsWith("/vendor");
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          currentUser ? (
-            <PrivateLayout
-              currentUser={currentUser}
-              handleLogout={() => setCurrentUser(null)}
-            />
-          ) : (
-            <PublicLayout />
-          )
-        }
-      >
-        <Route index element={<Home />} />
-        <Route path="register" element={<Register setUsers={setUsers} />} />
-        <Route path="login" element={<Login users={users} setCurrentUser={setCurrentUser} />} />
-
-        {/* Client routes */}
-        <Route path="client-dashboard" element={<ProtectedRoute user={currentUser} role="client"><ClientDashboard currentUser={currentUser} /></ProtectedRoute>} />
-        <Route path="client-service-requests" element={<ProtectedRoute user={currentUser} role="client"><ClientServiceRequests /></ProtectedRoute>} />
-        <Route path="services-list" element={<ProtectedRoute user={currentUser} role="client"><ServicesList /></ProtectedRoute>} />
-
-        {/* Vendor routes */}
-        <Route path="vendor-dashboard" element={<ProtectedRoute user={currentUser} role="vendor"><VendorDashboard /></ProtectedRoute>} />
-        <Route path="vendor-request-management" element={<ProtectedRoute user={currentUser} role="vendor"><VendorRequestManagement /></ProtectedRoute>} />
-        <Route path="vendor-services" element={<ProtectedRoute user={currentUser} role="vendor"><VendorServices /></ProtectedRoute>} />
+    <div className="bg-darkbg min-h-screen text-black">
+      {!hideNavbar && <Navbar />}   {/* ✅ Navbar hidden on dashboards */}
+      <Routes>
+        {/* Public routes */}
+        <Route path="/" element={<Hero />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
 
         {/* Admin routes */}
-        <Route path="admin-dashboard" element={<ProtectedRoute user={currentUser} role="admin"><AdminDashboard /></ProtectedRoute>} />
-        <Route path="manage-users" element={<ProtectedRoute user={currentUser} role="admin"><ManageUsers /></ProtectedRoute>} />
-        <Route path="admin-services" element={<ProtectedRoute user={currentUser} role="admin"><AdminServices /></ProtectedRoute>} />
-        <Route path="admin-request-management" element={<ProtectedRoute user={currentUser} role="admin"><AdminRequestManagement /></ProtectedRoute>} />
+        <Route element={<ProtectedRoute allowedRole="admin" />}>
+          <Route path="/admin" element={<AdminApp />}>
+            <Route path="admin-dashboard" element={<AdminDashboard />} />
+            <Route path="manage-users" element={<ManageUsers />} />
+            <Route path="admin-services" element={<AdminServices />} />
+            <Route path="service-requests" element={<ServiceRequests />} />
+          </Route>
+        </Route>
 
+        {/* Client routes */}
+        <Route element={<ProtectedRoute allowedRole="client" />}>
+          <Route path="/client" element={<ClientApp />}>
+            <Route path="client-dashboard" element={<ClientDashboard />} />
+            <Route path="client-services" element={<ClientServices />} />
+            <Route path="client-service-requests" element={<ClientServiceRequests />} />
 
+          </Route>
+        </Route>
 
-      </Route>
-    </Routes>
+        {/* Vendor routes */}
+        <Route element={<ProtectedRoute allowedRole="vendor" />}>
+          <Route path="/vendor" element={<VendorApp />}>
+            <Route path="vendor-dashboard" element={<VendorDashboard />} />
+            <Route path="vendor-services" element={<VendorServices />} />
+            {/* <Route path="client-requests" element={<ClientRequests />} /> */}
+            
+          </Route>
+        </Route>
+      </Routes>
+    </div>
   );
 }
 
-export default App;
+export default function RootApp() {
+  return (
+    <Router>
+      <App /> {/* ✅ useLocation now inside Router */}
+    </Router>
+  );
+}
