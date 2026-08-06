@@ -1,20 +1,32 @@
 import { useSelector, useDispatch } from "react-redux";
+import { useState } from "react";
 import { updateRequestStatus } from "../../redux/serviceSlice";
 import StatusBadge from "../../pages/StatusBadge";
+import ChatSidebar from "../../pages/ChatSidebar";
 
 export default function VendorRequests() {
   const dispatch = useDispatch();
   const services = useSelector((state) => state.services) || [];
   const currentVendor = useSelector((state) => state.auth.currentUser);
+  const [activeChat, setActiveChat] = useState(null);
 
   if (!currentVendor) {
     return <p className="text-center p-4 text-gray-500">Please log in as a vendor to view requests.</p>;
   }
 
-  // Filter requests belonging to this vendor
   const vendorRequests = services
     .filter(s => s.vendorId === currentVendor.id)
-    .flatMap(s => s.requests?.map(r => ({ ...r, serviceName: s.name, serviceId: s.id })) || []);
+    .flatMap(s =>
+      s.requests?.map(r => ({
+        ...r,
+        serviceName: s.name,
+        serviceId: s.id,
+        vendorId: s.vendorId,
+        clientId: r.clientId
+      })) || []
+    );
+
+  const activeRequest = vendorRequests.find(r => r.id === activeChat);
 
   return (
     <div className="p-6">
@@ -41,54 +53,58 @@ export default function VendorRequests() {
                 <td className="p-2">{req.details.date}</td>
                 <td className="p-2">{req.details.time}</td>
                 <td className="p-2">
-  <StatusBadge status={req.status} />
-</td>
-
+                  <StatusBadge status={req.status} />
+                </td>
                 <td className="p-2 flex space-x-2">
-  {req.status === "waiting for acknowledge" && (
-    <>
-      <button
-        className="bg-green-600 text-white px-2 py-1 rounded text-sm"
-        onClick={() =>
-          dispatch(updateRequestStatus({
-            serviceId: req.serviceId,
-            clientId: req.clientId,
-            status: "processing"
-          }))
-        }
-      >
-        Approve
-      </button>
-      <button
-        className="bg-red-600 text-white px-2 py-1 rounded text-sm"
-        onClick={() =>
-          dispatch(updateRequestStatus({
-            serviceId: req.serviceId,
-            clientId: req.clientId,
-            status: "rejected"
-          }))
-        }
-      >
-        Reject
-      </button>
-    </>
-  )}
-  {req.status === "processing" && (
-    <button
-      className="bg-purple-600 text-white px-2 py-1 rounded text-sm"
-      onClick={() =>
-        dispatch(updateRequestStatus({
-          serviceId: req.serviceId,
-          clientId: req.clientId,
-          status: "completed"
-        }))
-      }
-    >
-      Mark Completed
-    </button>
-  )}
-</td>
-
+                  {req.status === "waiting for acknowledge" && (
+                    <>
+                      <button
+                        className="bg-green-600 text-white px-2 py-1 rounded text-sm"
+                        onClick={() =>
+                          dispatch(updateRequestStatus({
+                            serviceId: req.serviceId,
+                            requestId: req.id,   // ✅ use requestId
+                            status: "processing"
+                          }))
+                        }
+                      >
+                        Approve
+                      </button>
+                      <button
+                        className="bg-red-600 text-white px-2 py-1 rounded text-sm"
+                        onClick={() =>
+                          dispatch(updateRequestStatus({
+                            serviceId: req.serviceId,
+                            requestId: req.id,   // ✅ use requestId
+                            status: "rejected"
+                          }))
+                        }
+                      >
+                        Reject
+                      </button>
+                      <button
+                        className="bg-gray-200 px-2 py-1 rounded text-sm"
+                        onClick={() => setActiveChat(req.id)}
+                      >
+                        💬 Chat
+                      </button>
+                    </>
+                  )}
+                  {req.status === "processing" && (
+                    <button
+                      className="bg-purple-600 text-white px-2 py-1 rounded text-sm"
+                      onClick={() =>
+                        dispatch(updateRequestStatus({
+                          serviceId: req.serviceId,
+                          requestId: req.id,   // ✅ use requestId
+                          status: "completed"
+                        }))
+                      }
+                    >
+                      Mark Completed
+                    </button>
+                  )}
+                </td>
               </tr>
             ))
           ) : (
@@ -100,6 +116,12 @@ export default function VendorRequests() {
           )}
         </tbody>
       </table>
+
+      <ChatSidebar
+        activeRequest={activeRequest}
+        onClose={() => setActiveChat(null)}
+        currentUser={{ role: "vendor", id: currentVendor.id }}
+      />
     </div>
   );
 }

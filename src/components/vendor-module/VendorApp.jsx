@@ -1,43 +1,53 @@
-import { Outlet, Link, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";  // ✅ correct import
 
 export default function VendorApp() {
   const navigate = useNavigate();
+  const currentUser = useSelector((state) => state.auth.currentUser);
 
   const handleLogout = () => {
-    // clear auth state if needed
     navigate("/login");
   };
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      {/* Sidebar */}
       <aside className="w-64 bg-green-700 text-white flex flex-col justify-between">
         <div>
           <h2 className="text-2xl font-bold p-4">ZM QuickServe</h2>
           <nav className="flex flex-col space-y-2 px-4">
-            <Link to="/vendor/vendor-dashboard" className="hover:bg-green-600 p-2 rounded">
+            <NavLink to="/vendor/vendor-dashboard" className={({ isActive }) =>
+              `p-2 rounded transition-colors duration-200 hover:bg-green-600 ${isActive ? "bg-green-900 font-semibold" : ""}`}>
               Dashboard
-            </Link>
-            <Link to="/vendor/vendor-services" className="hover:bg-green-600 p-2 rounded">
+            </NavLink>
+            <NavLink to="/vendor/vendor-services" className={({ isActive }) =>
+              `p-2 rounded transition-colors duration-200 hover:bg-green-600 ${isActive ? "bg-green-900 font-semibold" : ""}`}>
               Services
-            </Link>
-            <Link to="/vendor/vendor-requests" className="hover:bg-green-600 p-2 rounded">
+            </NavLink>
+            <NavLink to="/vendor/vendor-requests" className={({ isActive }) =>
+              `p-2 rounded transition-colors duration-200 hover:bg-green-600 ${isActive ? "bg-green-900 font-semibold" : ""}`}>
               Client Requests
-            </Link>
+            </NavLink>
           </nav>
         </div>
-        <div className="p-4 border-t border-green-600">
-          <p className="font-semibold">Vendor</p>
-          <button
-            onClick={handleLogout}
-            className="mt-2 bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
-          >
-            Logout
-          </button>
-        </div>
+
+        {/* ✅ Profile + Logout */}
+<div className="p-4 border-t border-green-600 text-center"> {/* or green for vendor */}
+  {currentUser && (
+    <div className="mb-2">
+      <p className="font-bold">{currentUser.name}</p> {/* ✅ show name/company */}
+      <p className="text-sm text-blue-200">({currentUser.role})</p>
+    </div>
+  )}
+  <button
+    onClick={handleLogout}
+    className="mt-2 bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+  >
+    Logout
+  </button>
+</div>
+
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 p-6">
         <Outlet />
       </main>

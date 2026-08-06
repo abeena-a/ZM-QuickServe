@@ -1,7 +1,9 @@
-import { Outlet, Link, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function AdminApp() {
   const navigate = useNavigate();
+  const currentUser = useSelector((state) => state.auth.currentUser);
 
   const handleLogout = () => {
     navigate("/login");
@@ -9,31 +11,48 @@ export default function AdminApp() {
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      {/* Sidebar */}
       <aside className="w-64 bg-purple-700 text-white flex flex-col justify-between">
         <div>
           <h2 className="text-2xl font-bold p-4">ZM QuickServe</h2>
-          <nav className="flex flex-col space-y-2 px-4 hover:text-white">
-            <Link to="/admin/admin-dashboard" >Dashboard</Link>
-            <Link to="/admin/manage-users">Manage Users</Link>
-            <Link to="/admin/admin-services">Services</Link>
-            <Link to="/admin/service-requests">Service Requests</Link>
+          <nav className="flex flex-col space-y-2 px-4">
+            <NavLink to="/admin/admin-dashboard" className={({ isActive }) =>
+              `p-2 rounded transition-colors duration-200 hover:bg-purple-600 ${isActive ? "bg-purple-900 font-semibold" : ""}`}>
+              Dashboard
+            </NavLink>
+            <NavLink to="/admin/manage-users" className={({ isActive }) =>
+              `p-2 rounded transition-colors duration-200 hover:bg-purple-600 ${isActive ? "bg-purple-900 font-semibold" : ""}`}>
+              Manage Users
+            </NavLink>
+            <NavLink to="/admin/admin-services" className={({ isActive }) =>
+              `p-2 rounded transition-colors duration-200 hover:bg-purple-600 ${isActive ? "bg-purple-900 font-semibold" : ""}`}>
+              Services
+            </NavLink>
+            <NavLink to="/admin/service-requests" className={({ isActive }) =>
+              `p-2 rounded transition-colors duration-200 hover:bg-purple-600 ${isActive ? "bg-purple-900 font-semibold" : ""}`}>
+              Service Requests
+            </NavLink>
           </nav>
         </div>
-        <div className="p-4 border-t border-purple-600">
-          <p className="font-semibold">Admin</p>
+
+        {/* ✅ Profile + Logout */}
+        <div className="p-4 border-t border-purple-600 text-center">
+          {currentUser && (
+            <div className="mb-2">
+              <p className="font-bold">{currentUser.email}</p> {/* ✅ show email */}
+              <p className="text-sm text-purple-200">({currentUser.role})</p>
+            </div>
+          )}
           <button
             onClick={handleLogout}
-            className="mt-2 bg-red-500 px-3 py-1 rounded"
+            className="mt-2 bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
           >
             Logout
           </button>
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 p-6">
-        <Outlet /> {/* ✅ child routes render here */}
+        <Outlet />
       </main>
     </div>
   );

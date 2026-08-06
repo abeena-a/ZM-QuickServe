@@ -1,29 +1,53 @@
-import React from 'react'
+import { useSelector } from "react-redux";
 
-function ClientDashboard() {
+export default function ClientDashboard() {
+  const currentUser = useSelector((state) => state.auth.currentUser);
+  const services = useSelector((state) => state.services) || [];
+
+  // filter requests belonging to this client
+  const clientRequests = services.flatMap(s =>
+    s.requests?.filter(r => r.clientId === currentUser.id) || []
+  );
+
   return (
-    <div className="bg-white shadow rounded p-6">
-      <h1 className="text-2xl font-bold text-blue-700 mb-4">Client Dashboard</h1>
-      <p className="text-gray-700">
-        Welcome to your client dashboard. Here you can view your orders, manage your profile, and track service requests.
-      </p>
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-blue-100 p-4 rounded">
-          <h2 className="font-semibold">Recent Orders</h2>
-          <p className="text-sm text-gray-600">No orders yet.</p>
+    <div>
+      <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
+
+      <div className="grid grid-cols-3 gap-4 mb-6">
+        <div className="bg-purple-100 p-4 rounded">
+          <h3 className="font-semibold">Vendor Services</h3>
+          <p>{services.length} available</p>
         </div>
-        <div className="bg-blue-100 p-4 rounded">
-          <h2 className="font-semibold">Profile Status</h2>
-          <p className="text-sm text-gray-600">Complete your profile to get started.</p>
+        <div className="bg-purple-100 p-4 rounded">
+          <h3 className="font-semibold">My Requests</h3>
+          <p>{clientRequests.length} submitted</p>
         </div>
-        <div className="bg-blue-100 p-4 rounded">
-          <h2 className="font-semibold">Notifications</h2>
-          <p className="text-sm text-gray-600">You have no new alerts.</p>
+        <div className="bg-purple-100 p-4 rounded">
+          <h3 className="font-semibold">Follow‑ups</h3>
+          <p>{clientRequests.filter(r => r.status === "processing").length} pending</p>
         </div>
       </div>
+
+      {/* Detailed table */}
+      <table className="w-full border-collapse">
+        <thead>
+          <tr className="bg-purple-200 text-left">
+            <th className="p-2">Service</th>
+            <th className="p-2">Notes</th>
+            <th className="p-2">Date</th>
+            <th className="p-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {clientRequests.map((req, idx) => (
+            <tr key={idx} className="border-b">
+              <td className="p-2">{req.details.notes}</td>
+              <td className="p-2">{req.details.date}</td>
+              <td className="p-2">{req.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
-  
 }
-
-export default ClientDashboard
