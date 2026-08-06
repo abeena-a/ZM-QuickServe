@@ -19,7 +19,7 @@ export default function Login() {
     e.preventDefault();
     const newErrors = {};
 
-    // ✅ Field validation
+    // Field validation
     if (!email) {
       newErrors.email = "Email is required.";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
@@ -37,14 +37,14 @@ export default function Login() {
       return;
     }
 
-    // ✅ Admin login
+    // Admin login
     if (email === admin.email && password === admin.password) {
       dispatch(loginSuccess(admin));
       navigate("/admin/admin-dashboard");
       return;
     }
 
-    // ✅ Registered users
+    // Registered users
     const foundUser = users.find(
       (u) => u.email === email && u.password === password
     );

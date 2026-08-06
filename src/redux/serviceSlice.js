@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { nanoid } from "nanoid"; // ✅ generate unique IDs
+import { nanoid } from "nanoid"; // generate unique IDs
 
 const serviceSlice = createSlice({
   name: "services",
@@ -23,13 +23,13 @@ const serviceSlice = createSlice({
       if (service) {
         if (!service.requests) service.requests = [];
         service.requests.push({
-          id: nanoid(),                 // ✅ unique requestId
+          id: nanoid(),                 //  unique requestId
           clientId,
-          vendorId: service.vendorId,   // ✅ tie request to vendor
+          vendorId: service.vendorId,   // tie request to vendor
           serviceId: service.id,
           details,
           status: "waiting for acknowledge",
-          messages: []                  // ✅ initialize empty chat
+          messages: []                  // initialize empty chat
         });
       }
     },
