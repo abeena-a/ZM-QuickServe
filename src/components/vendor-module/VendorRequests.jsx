@@ -63,7 +63,7 @@ export default function VendorRequests() {
                         onClick={() =>
                           dispatch(updateRequestStatus({
                             serviceId: req.serviceId,
-                            requestId: req.id,   // ✅ use requestId
+                            requestId: req.id,   //  use requestId
                             status: "processing"
                           }))
                         }
@@ -75,7 +75,7 @@ export default function VendorRequests() {
                         onClick={() =>
                           dispatch(updateRequestStatus({
                             serviceId: req.serviceId,
-                            requestId: req.id,   // ✅ use requestId
+                            requestId: req.id,   // use requestId
                             status: "rejected"
                           }))
                         }
@@ -96,7 +96,7 @@ export default function VendorRequests() {
                       onClick={() =>
                         dispatch(updateRequestStatus({
                           serviceId: req.serviceId,
-                          requestId: req.id,   // ✅ use requestId
+                          requestId: req.id,   // use requestId
                           status: "completed"
                         }))
                       }

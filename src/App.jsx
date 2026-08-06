@@ -36,7 +36,7 @@ function App() {
 
   return (
     <div className="bg-darkbg min-h-screen text-black">
-      {!hideNavbar && <Navbar />}   {/* ✅ Navbar hidden on dashboards */}
+      {!hideNavbar && <Navbar />}   {/*  Navbar hidden on dashboards */}
       <Routes>
         {/* Public routes */}
         <Route path="/" element={<Hero />} />
@@ -81,7 +81,7 @@ function App() {
 export default function RootApp() {
   return (
     <Router>
-      <App /> {/* ✅ useLocation now inside Router */}
+      <App /> {/*  useLocation now inside Router */}
     </Router>
   );
 }

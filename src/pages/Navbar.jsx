@@ -7,9 +7,10 @@ export default function Navbar() {
     <header className="bg-purple-400 shadow-md">
       <nav className="container mx-auto flex items-center justify-between p-4">
         {/* Logo */}
-        <h1 className="text-2xl font-bold text-brand">
-          <a href="#" className="hover:text-white transition">ZM QuickServe</a>
-        </h1>
+        <div className="flex items-center space-x-2">
+        <img src="/ZMlogo.png" alt="ZM QuickServe Logo" className="h-8 w-8 rounded-4xl" />
+        <span className="font-bold text-xl">ZM QuickServe</span>
+      </div>
 
         {/* Desktop Menu */}
         <ul className="hidden md:flex space-x-6">

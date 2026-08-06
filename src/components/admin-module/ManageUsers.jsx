@@ -135,7 +135,7 @@ export default function ManageUsers() {
                 </button>
             </div>
 
-            {/* ✅ Search Bar */}
+            {/*  Search Bar */}
             <div className="mb-4">
                 <input
                     type="text"
@@ -364,8 +364,8 @@ export default function ManageUsers() {
                             <button
                                 className="bg-gray-300 px-4 py-2 rounded"
                                 onClick={() => {
-                                    setShowAddModal(false);   // ✅ close modal
-                                    setErrors({});            // ✅ clear validation errors
+                                    setShowAddModal(false);   // close modal
+                                    setErrors({});            // clear validation errors
                                     setNewUser({
                                         id: "",
                                         name: "",
@@ -376,7 +376,7 @@ export default function ManageUsers() {
                                         state: "",
                                         role: activeTab,
                                         password: "Welcome@123"
-                                    });                       // ✅ reset form fields
+                                    });                       // reset form fields
                                 }}
                             >
                                 Cancel
@@ -552,7 +552,7 @@ export default function ManageUsers() {
                                 onClick={() => {
                                     setShowEditModal(false);
                                     setSelectedUser(null);
-                                    setErrors({}); // ✅ clear errors when closing
+                                    setErrors({}); //  clear errors when closing
                                 }}
                             >
                                 Cancel

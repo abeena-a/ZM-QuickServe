@@ -14,6 +14,7 @@ export default function Hero() {
       >
         Get Started
       </a>
+      <img src="../src/assets/ZMQS service providers.png" alt="Collage Image of Service Providers" className="mt-4" />
     </section>
   );
 }

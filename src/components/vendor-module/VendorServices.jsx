@@ -23,7 +23,7 @@ export default function VendorServices() {
   const [searchTerm, setSearchTerm] = useState("");
   const [formData, setFormData] = useState({ name: "", description: "" });
   const [errors, setErrors] = useState({});
-  const [showForm, setShowForm] = useState(false); // ✅ toggle state
+  const [showForm, setShowForm] = useState(false); // toggle state
 
   const validate = () => {
     const newErrors = {};
@@ -52,7 +52,7 @@ export default function VendorServices() {
       };
       dispatch(addService(newService));
       setFormData({ name: "", description: "" });
-      setShowForm(false); // ✅ close form after submit
+      setShowForm(false); //  close form after submit
       alert("Service submitted for admin approval!");
     }
   };

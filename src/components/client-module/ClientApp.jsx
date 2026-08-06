@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";  // ✅ correct import
+import { useSelector } from "react-redux";  
 
 
 export default function ClientApp() {
@@ -31,11 +31,11 @@ export default function ClientApp() {
           </nav>
         </div>
 
-        {/* ✅ Profile + Logout */}
+        {/*  Profile + Logout */}
 <div className="p-4 border-t border-blue-600 text-center"> {/* or green for vendor */}
   {currentUser && (
     <div className="mb-2">
-      <p className="font-bold">{currentUser.name}</p> {/* ✅ show name/company */}
+      <p className="font-bold">{currentUser.name}</p> {/* show name/company */}
       <p className="text-sm text-blue-200">({currentUser.role})</p>
     </div>
   )}
